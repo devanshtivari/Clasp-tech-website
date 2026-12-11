@@ -95,14 +95,14 @@ export default function PricingPage() {
       <Section id="always" labelledBy="always-title" tone="paper-2">
         <Container>
           <Heading id="always-title">Always included</Heading>
-          <ul className="mt-8 grid border-t border-ink md:grid-cols-5">
+          <ul className="mt-8 grid border-t border-ink lg:grid-cols-5">
             {alwaysIncluded.map((d, i) => (
-              <li key={d} className="flex gap-4 border-b border-rule py-4 md:flex-col md:gap-2 md:border-b-0 md:border-l md:px-4 md:py-6 md:first:border-l-0 md:first:pl-0">
+              <li key={d} className="flex gap-4 border-b border-rule py-4 lg:flex-col lg:gap-2 lg:border-b-0 lg:border-l lg:px-4 lg:py-6 lg:first:border-l-0 lg:first:pl-0">
                 <SectionNumber n={i + 1} />
                 <span className="text-17 font-medium">{d}</span>
               </li>
             ))}
-            <li className="flex gap-4 border-b border-rule py-4 md:flex-col md:gap-2 md:border-b-0 md:border-l md:px-4 md:py-6">
+            <li className="flex gap-4 border-b border-rule py-4 lg:flex-col lg:gap-2 lg:border-b-0 lg:border-l lg:px-4 lg:py-6">
               <SectionNumber n={5} />
               <span className="text-16">{b(site.contact.supportReply)}</span>
             </li>

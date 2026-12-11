@@ -79,7 +79,7 @@ export function LiveRegister({ className = "" }: { className?: string }) {
         <div className="flex h-8 items-center text-14 text-ink">3 leave requests waiting</div>
 
         {/* Blank ruled rows: the phone rests here below 1024px. */}
-        <div className="h-32 lg:hidden" />
+        <div className="h-40 lg:hidden" />
         <div className="hidden h-8 items-center justify-end lg:flex">
           <SampleLabel />
         </div>
