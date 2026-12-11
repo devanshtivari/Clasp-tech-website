@@ -68,3 +68,34 @@ Each page gets a three-line critique against the brief, then the fixes made.
 1. "Marked absent." on a register page: an unruled header strip, then ruled lines the sentence sits on, with a margin rule. This and the home problem list are the only two ruled sections.
 2. First version ran the ruling through the heading and drew a short floating margin line; rebuilt as a panel.
 3. Links to the homepage and to the booking page.
+
+## Polish (360, 768, 1024, 1440)
+
+1. 360: the parent phone covered half of "3 leave requests waiting" in the hero register; added one more blank ruled row below 1024px so the phone rests on empty lines.
+2. 768: "Always included" was five narrow columns (the support line wrapped to 14 lines); now a numbered hairline list below 1024px, five columns from 1024px.
+3. 1024: hero register, sticky swap, plan cards and footer hold; buttons darken on hover and move 1px on press; every focusable element shows the ink ring (marigold on green).
+
+## QA loop
+
+### Round 1
+
+- `npx eslint .`: 1 error (setState inside an effect in the header, used to close the menu after navigation). Fixed by adjusting state during render. `npx tsc --noEmit`: clean. `npm run build`: clean, every route static.
+- `node scripts/qa.mjs`: 2 serious axe violations on /pricing (a `<dl>` held a plain `<div>` line); moderate heading-order on /pricing (plan names were H3 under the H1); minor aria-allowed-role (phone frames were `<figure role="img">` with a figcaption). All fixed.
+- Copy, colour, links, H1, titles, pricing maths: passed first time.
+
+### Round 2
+
+- eslint, tsc and build clean. `scripts/qa.mjs`: **all checks passed** (12 routes × 375/1440, 0 axe violations of any impact, 0 copy or colour findings, 11 internal link targets plus /og.png, /favicon.ico, /icon.png, /apple-touch-icon.png, /logo.svg, /sitemap.xml, /robots.txt all 200, one H1 per page, unique titles, no sideways scroll, no console errors).
+- Pricing through the real calculator: 800 → Pragati, ₹79,200, ₹39,600 + ₹39,600, ₹8.25, ₹12,081 GST · 400 → Shuruaat, ₹34,999, ₹17,500 + ₹17,499, ₹7.29, ₹5,339 GST · 1,000 + branches → Shikhar, ₹1,69,000 · 900 → Pragati ₹89,100, matching the home teaser.
+- Interactions (375px): header hides on scroll down and returns on scroll up; action bar appears after the first screen, hides near the footer, while an input has focus, and on /book-a-visit and /refer; menu sheet takes focus, closes on Escape and returns focus; phone opens in Hindi and switches to English; day filters dim other roles with no movement; plan switcher and FAQ work by keyboard.
+- Forms: empty submit marks every required field and focuses the first; "12345" is rejected as a phone. With a test WhatsApp number (temporary build) the submit handler opens `https://wa.me/919999999999?text=…` with the form values and shows "One last step: press Send in WhatsApp. We'll call you within one working day." With a test endpoint (intercepted) it POSTs JSON and shows "Thank you, Asha Gupta. We'll call you within one working day to fix a time." With the shipped placeholders it says online booking isn't connected yet and points to the contact details.
+- JS budget (`node scripts/js-budget.mjs`): 145–148 KB gzipped first-load per route, own code 10.6–13.8 KB (budgets 160 / 30).
+- Lighthouse 13, mobile, local static server, Playwright Chromium:
+
+| Route | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| `/` | 98 | 100 | 100 | 100 | 1.5 s | 140 ms | 0 |
+| `/pricing` | 94 | 100 | 100 | 100 | 2.4 s | 100 ms | 0 |
+| `/product` | 99 | 100 | 100 | 100 | 1.7 s | 90 ms | 0 |
+
+- Images: no file in `public/` over 200 KB (`/og.png` is 54 KB).

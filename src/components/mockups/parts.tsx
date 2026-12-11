@@ -80,7 +80,7 @@ export function MockPhone({
 }) {
   const a11y = interactive ? { role: "group", "aria-label": `Sample phone screen: ${summary}` } : { role: "img", "aria-label": `Sample phone screen: ${summary}` };
   return (
-    <figure {...a11y} className={`m-0 w-full ${className}`}>
+    <div {...a11y} className={`m-0 w-full ${className}`}>
       <div className="overflow-hidden rounded-frame border-[6px] border-ink bg-card shadow-device">
         <div aria-hidden="true" className="flex h-6 items-center justify-between bg-card px-4 font-num text-13 leading-none text-ink">
           <span>{time}</span>
@@ -91,11 +91,11 @@ export function MockPhone({
         {children}
       </div>
       {label && (
-        <figcaption aria-hidden="true" className="mt-2 text-right">
+        <div aria-hidden="true" className="mt-2 text-right">
           <SampleLabel />
-        </figcaption>
+        </div>
       )}
-    </figure>
+    </div>
   );
 }
 

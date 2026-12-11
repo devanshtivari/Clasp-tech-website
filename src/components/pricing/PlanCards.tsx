@@ -21,12 +21,12 @@ function Card({ p }: { p: Plan }) {
   return (
     <PlanFrame plan={p.id} label="Our pick for your school">
       <div className="flex flex-1 flex-col px-6 pb-6">
-        <h3 className="mt-1 flex items-baseline gap-2 font-head text-32 font-semibold font-stretch-head">
+        <h2 className="mt-1 flex items-baseline gap-2 font-head text-32 font-semibold font-stretch-head">
           {p.name}
           <span lang="hi" className="font-deva text-20 font-normal text-ink-2">
             {p.hindi}
           </span>
-        </h3>
+        </h2>
         <p className="mt-1 text-16 text-ink-2">{p.line}</p>
         <p className="mt-6 flex items-baseline gap-2">
           <span className="font-head text-60 font-semibold leading-none font-stretch-head">{inr(p.perChild)}</span>
@@ -55,13 +55,13 @@ function Card({ p }: { p: Plan }) {
               <QuoteValue perChild={p.perChild} minimum={p.minimum} field="perChildPerMonth" />
             </dd>
           </div>
-          <div className="py-2 text-14 text-ink-2">
-            includes <QuoteValue perChild={p.perChild} minimum={p.minimum} field="gstPart" /> GST
-            <MinimumNote perChild={p.perChild} minimum={p.minimum}>
-              {" "}· the minimum applies
-            </MinimumNote>
-          </div>
         </dl>
+        <p className="py-2 text-14 text-ink-2">
+          includes <QuoteValue perChild={p.perChild} minimum={p.minimum} field="gstPart" /> GST
+          <MinimumNote perChild={p.perChild} minimum={p.minimum}>
+            {" "}· the minimum applies
+          </MinimumNote>
+        </p>
 
         <dl className="mt-4 grid gap-2 text-14">
           <div>

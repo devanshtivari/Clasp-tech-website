@@ -20,7 +20,7 @@ Commit after each step.
   - [x] `/privacy`, `/terms`, `/refund-policy`
   - [x] 404 (`src/app/not-found.tsx`)
 - [x] SEO: sitemap.xml, robots.txt, Open Graph image, icons, public/logo.svg
-- [ ] 5. Polish: hover, focus, active states; motion; check 360, 768, 1024, 1440
-- [ ] 6. QA loop (section 11): lint, tsc, build, screenshots, scripts/qa.mjs, axe, links, pricing maths, Lighthouse
+- [x] 5. Polish: hover, focus, active states; motion; check 360, 768, 1024, 1440
+- [x] 6. QA loop (section 11): lint, tsc, build, screenshots, scripts/qa.mjs, axe, links, pricing maths, Lighthouse
 - [ ] README.md
 - [ ] Final report

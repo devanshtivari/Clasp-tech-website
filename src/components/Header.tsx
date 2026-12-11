@@ -54,10 +54,12 @@ export function Header() {
     if (!open && d.open) d.close();
   }, [open]);
 
-  // Close the sheet after navigation.
-  useEffect(() => {
+  // Close the sheet after navigation (state adjusted during render, not in an effect).
+  const [navPath, setNavPath] = useState(pathname);
+  if (navPath !== pathname) {
+    setNavPath(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   return (
     <>

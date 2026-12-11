@@ -1,5 +1,5 @@
 /**
- * Register ruling drawn with an inline SVG <pattern> (never CSS gradients).
+ * Register ruling drawn with an inline SVG <pattern> (never CSS background images).
  * Hairlines every 32px; optional vertical margin rule.
  */
 export function RuledBackground({
