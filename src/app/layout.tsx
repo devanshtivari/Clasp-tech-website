@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { StickyActionBar } from "@/components/StickyActionBar";
 import { site } from "@/config/site";
 import { b } from "@/lib/brand";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, ogImage } from "@/lib/seo";
 import { emailSet, phoneSet } from "@/lib/contact";
 import { tokens } from "@/lib/tokens";
 
@@ -24,6 +24,16 @@ export const metadata: Metadata = {
   ),
   applicationName: site.brand.name,
   formatDetection: { telephone: false },
+  alternates: { canonical: "/" },
+  openGraph: { siteName: site.brand.name, locale: "en_IN", type: "website", url: "/", images: [ogImage] },
+  twitter: { card: "summary_large_image", images: [ogImage.url] },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "32x32" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
 };
 
 export const viewport: Viewport = {
