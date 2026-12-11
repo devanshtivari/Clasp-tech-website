@@ -14,6 +14,7 @@ const toneClass: Record<Tone, string> = {
 export function Section({
   id,
   labelledBy,
+  label,
   tone = "paper",
   ruled = false,
   rule = false,
@@ -22,6 +23,8 @@ export function Section({
 }: {
   id?: string;
   labelledBy?: string;
+  /** aria-label, when the section has no visible heading of its own. */
+  label?: string;
   tone?: Tone;
   ruled?: boolean;
   /** Hairline at the top, for two neighbouring sections on the same background. */
@@ -33,6 +36,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
+      aria-label={label}
       className={`relative py-16 lg:py-24 ${toneClass[tone]} ${rule ? "border-t border-rule" : ""} ${className}`}
     >
       {ruled && <RuledBackground id={`ruled-${id ?? "section"}`} />}

@@ -77,7 +77,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       aria-current={current ? "page" : undefined}
-                      className={`inline-flex min-h-12 items-center rounded-sm px-3 text-16 transition-colors hover:text-ink ${current ? "font-medium text-ink underline decoration-marigold decoration-2 underline-offset-8" : "text-ink-2"}`}
+                      className={`inline-flex min-h-12 items-center rounded-sm px-3 text-16 transition-colors hover:text-ink ${current ? "font-medium text-ink underline decoration-ink decoration-2 underline-offset-8" : "text-ink-2"}`}
                     >
                       {item.label}
                     </Link>

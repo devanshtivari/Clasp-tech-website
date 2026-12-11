@@ -179,6 +179,18 @@
   max-width: 66ch;
 }
 
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Pages with a sticky sub-navigation under the header. */
+.has-subnav {
+  --swap-offset: 96px;
+}
+
 @utility sr-only-focusable {
   position: absolute;
   width: 1px;
@@ -397,6 +409,131 @@ html:not(.js) .needs-js {
   }
   .swap-sticky {
     position: sticky;
-    top: calc(var(--sticky-top) + 48px);
+    top: calc(var(--sticky-top) + var(--swap-offset, 48px));
   }
+}
+
+/* Form controls drawn from tokens. */
+.check {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 4px;
+  background: var(--card);
+  display: inline-grid;
+  place-content: center;
+}
+.check::after {
+  content: "";
+  width: 12px;
+  height: 7px;
+  border-left: 2px solid var(--paper);
+  border-bottom: 2px solid var(--paper);
+  transform: rotate(-45deg) translate(1px, -1px);
+  opacity: 0;
+}
+.check:checked {
+  background: var(--green);
+  border-color: var(--green);
+}
+.check:checked::after {
+  opacity: 1;
+}
+
+.range {
+  appearance: none;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--rule);
+  border-radius: 999px;
+}
+.range::-moz-range-track {
+  height: 4px;
+  background: var(--rule);
+  border-radius: 999px;
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border-radius: 4px;
+  background: var(--green);
+  border: 2px solid var(--card);
+  box-shadow: 0 0 0 1px var(--green);
+}
+.range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--green);
+  border: 2px solid var(--card);
+  box-shadow: 0 0 0 1px var(--green);
+}
+
+/* Remove number spinners; − / + buttons do that job. */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Comparison table: one plan column at a time below 768px (JS only). */
+@media (max-width: 767.98px) {
+  html.js [data-show="shuruaat"] [data-col]:not([data-col="shuruaat"]),
+  html.js [data-show="pragati"] [data-col]:not([data-col="pragati"]),
+  html.js [data-show="shikhar"] [data-col]:not([data-col="shikhar"]) {
+    display: none;
+  }
+}
+
+/* FAQ accordion (native details/summary). */
+.faq summary {
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq .faq-icon {
+  transition: transform 200ms var(--ease);
+}
+.faq[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%231B2430' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+/* A school day: filter chips dim the other roles' entries (no reflow). */
+.day-timeline [data-role] .day-text,
+.day-timeline [data-role] .day-visual {
+  transition: opacity 200ms var(--ease);
+}
+.day-timeline[data-filter="principal"] [data-role]:not([data-role="principal"]),
+.day-timeline[data-filter="office"] [data-role]:not([data-role="office"]),
+.day-timeline[data-filter="teachers"] [data-role]:not([data-role="teachers"]),
+.day-timeline[data-filter="parents"] [data-role]:not([data-role="parents"]) {
+  /* Text stays ink at 0.72, which keeps 5.7:1 on --paper. */
+  --dim-text: 0.72;
+  --dim-visual: 0.35;
+}
+.day-timeline [data-role] .day-text {
+  opacity: var(--dim-text, 1);
+}
+.day-timeline [data-role] .day-visual {
+  opacity: var(--dim-visual, 1);
 }

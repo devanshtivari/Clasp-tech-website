@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type SwapStep = { key: string; content: ReactNode; mockup: ReactNode };
+export type SwapStep = { key: string; content: ReactNode; mockup: ReactNode; /** Anchor id for in-page links. */ id?: string };
 
 /**
  * Sticky mockup (5 columns) beside scrolling text (7 columns).
@@ -22,7 +22,7 @@ export function StickySwap({ steps, className = "" }: { steps: SwapStep[]; class
       </div>
       <ol className="swap-steps grid gap-16 lg:gap-0">
         {steps.map((s) => (
-          <li key={s.key} data-swap-step className="swap-step">
+          <li key={s.key} id={s.id} data-swap-step className={`swap-step ${s.id ? "scroll-mt-32" : ""}`}>
             {s.content}
             <div className="swap-inline mt-8">{s.mockup}</div>
           </li>
