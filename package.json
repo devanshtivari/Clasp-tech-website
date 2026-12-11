@@ -5,8 +5,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "node scripts/serve.mjs 4321",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "qa": "node scripts/qa.mjs",
+    "budget": "node scripts/js-budget.mjs",
+    "shots": "node scripts/shots.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.90.0",
