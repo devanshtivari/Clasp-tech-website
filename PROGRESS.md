@@ -6,10 +6,10 @@ Commit after each step.
 ## Steps (brief section 10)
 
 - [x] 1. Scaffold Next.js, git init, DESIGN.md, PROGRESS.md
-- [ ] 2. Tokens, fonts, logo, primitives, header, footer, action bar, config and content files
-- [ ] 3. Two hero directions (/hero-a, /hero-b), screenshot, choose, note in DESIGN.md, delete temp routes
+- [x] 2. Tokens, fonts, logo, primitives, header, footer, action bar, config and content files
+- [x] 3. Two hero directions (/hero-a, /hero-b), screenshot, choose, note in DESIGN.md, delete temp routes
 - [ ] 4. Pages (screenshot 375 + 1440, three-line critique in QA.md, fix, commit after each)
-  - [ ] `/` home (all ten sections)
+  - [x] `/` home (all ten sections)
   - [ ] `/pricing`
   - [ ] `/product`
   - [ ] `/a-school-day`

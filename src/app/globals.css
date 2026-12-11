@@ -377,3 +377,26 @@ html:not(.js) .needs-js {
     transition-delay: var(--delay, 0ms);
   }
 }
+
+/* Sticky swap layout (server markup, enhanced at ≥ 1024px). */
+.swap-steps {
+  grid-column: 1 / -1;
+}
+@media (min-width: 1024px) {
+  .swap-steps {
+    grid-column: span 8 / span 8;
+  }
+  html.js [data-swap] .swap-steps {
+    grid-column: 6 / -1;
+  }
+  html.js [data-swap] .swap-step {
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .swap-sticky {
+    position: sticky;
+    top: calc(var(--sticky-top) + 48px);
+  }
+}

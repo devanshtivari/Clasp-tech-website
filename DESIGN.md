@@ -134,4 +134,21 @@ pop-ups; animated counters beyond the one hero total; floating 3D shapes.
 
 ## Hero direction
 
-_(Filled in at step 3 after comparing /hero-a and /hero-b.)_
+Two directions were built at `/hero-a` and `/hero-b`, screenshot at 375, 1024 and
+1440px (kept in `qa-screenshots/hero-directions/`), then the temporary routes
+were deleted.
+
+- **A, register-forward (chosen).** 7/5 split. The live register (the principal's
+  dashboard on a ruled page) fills the right column; the parent phone sits in the
+  register's wide left margin on desktop and rests on blank ruled rows at the foot
+  of the page on mobile.
+- **B, phone-forward.** 6/6 split with a large parent phone in front and the
+  register as a strip behind it.
+
+Why A: the buyer is the principal, so the first screen leads with the principal's
+own view (fees collected, today's attendance, leave waiting) and the parent phone
+is the supporting proof, which matches the brief's 7/5 split and "the live
+register with the phone on top". In B the phone hides the register's class
+names, ticks and total, which is the signature element and the one allowed
+counter, and on mobile it cut through the fee line. A keeps every number of
+both mockups legible at 375px without shrinking text below 13px.
