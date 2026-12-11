@@ -1,26 +1,379 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ */
+/* Tokens. The only place hex colours live (plus src/lib/tokens.ts).   */
+/* ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #F6F5F0;
+  --paper-2: #ECEAE2;
+  --card: #FFFFFF;
+  --ink: #1B2430;
+  --ink-2: #4A5563;
+  --rule: #D9D4C7;
+  --rule-strong: #857E70;
+  --green: #1E4D3A;
+  --green-deep: #133426;
+  --paper-muted: #B8C6BC;
+  --marigold: #E9A23B;
+  --red-pen: #B23A2A;
+  --ok: #256B42;
+  --warn: #8A5A10;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --header-h: 64px;
+  /* Top offset for sticky elements under the header; 0 while the mobile header is hidden. */
+  --sticky-top: var(--header-h);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-green: var(--green);
+  --color-green-deep: var(--green-deep);
+  --color-paper-muted: var(--paper-muted);
+  --color-marigold: var(--marigold);
+  --color-red-pen: var(--red-pen);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+
+  --font-*: initial;
+  --font-head: var(--font-heading), var(--font-hindi), sans-serif;
+  --font-text: var(--font-body), var(--font-hindi), sans-serif;
+  --font-num: var(--font-mono), var(--font-hindi), monospace;
+  --font-deva: var(--font-hindi), sans-serif;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --text-*: initial;
+  --text-13: 13px;
+  --text-13--line-height: 1.45;
+  --text-14: 14px;
+  --text-14--line-height: 1.5;
+  --text-16: 16px;
+  --text-16--line-height: 1.6;
+  --text-17: 17px;
+  --text-17--line-height: 1.6;
+  --text-20: 20px;
+  --text-20--line-height: 1.45;
+  --text-24: 24px;
+  --text-24--line-height: 1.25;
+  --text-32: 32px;
+  --text-32--line-height: 1.12;
+  --text-32--letter-spacing: -0.01em;
+  --text-44: 44px;
+  --text-44--line-height: 1.08;
+  --text-44--letter-spacing: -0.01em;
+  --text-60: 60px;
+  --text-60--line-height: 1.05;
+  --text-60--letter-spacing: -0.01em;
+  --text-76: 76px;
+  --text-76--line-height: 1.02;
+  --text-76--letter-spacing: -0.01em;
+  --text-hero: clamp(40px, 6vw, 76px);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.01em;
+
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-frame: 14px;
+  --radius-chip: 999px;
+
+  --shadow-*: initial;
+  --shadow-device: 0 24px 48px -24px rgba(27, 36, 48, 0.28);
+
+  --breakpoint-xs: 400px;
+
+  --container-site: 1200px;
+  --container-prose: 66ch;
+
+  --ease-out: var(--ease);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: var(--ease);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--rule);
+  }
+
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+  }
+
+  body {
+    font-family: var(--font-body), var(--font-hindi), sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    font-feature-settings: "kern";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 17px;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading), var(--font-hindi), sans-serif;
+    font-weight: 600;
+    font-stretch: 87.5%;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .on-green :focus-visible {
+    outline-color: var(--marigold);
+  }
+
+  ::selection {
+    background: var(--marigold);
+    color: var(--ink);
+  }
+
+  [hidden] {
+    display: none !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+@utility font-stretch-head {
+  font-stretch: 87.5%;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility measure {
+  max-width: 66ch;
+}
+
+@utility sr-only-focusable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+  &:focus {
+    position: fixed;
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip: auto;
+    overflow: visible;
+  }
+}
+
+/* Hide controls that only work with JavaScript until the inline head script has run. */
+html:not(.js) .needs-js {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Header                                                              */
+/* ------------------------------------------------------------------ */
+.site-header {
+  transition: transform 220ms var(--ease), border-color 200ms var(--ease);
+}
+
+@media (max-width: 1023.98px) {
+  html[data-header="hidden"] {
+    --sticky-top: 0px;
+  }
+  html[data-header="hidden"] .site-header {
+    transform: translateY(-100%);
+  }
+  html[data-header="hidden"] .site-header:focus-within {
+    transform: none;
+  }
+}
+
+.sticky-under-header {
+  position: sticky;
+  top: var(--sticky-top);
+  transition: top 220ms var(--ease);
+}
+
+/* ------------------------------------------------------------------ */
+/* Sticky action bar                                                   */
+/* ------------------------------------------------------------------ */
+.action-bar {
+  transition: transform 220ms var(--ease), visibility 0s linear 220ms;
+  transform: translateY(110%);
+  visibility: hidden;
+}
+.action-bar[data-show="true"] {
+  transform: translateY(0);
+  visibility: visible;
+  transition: transform 220ms var(--ease), visibility 0s;
+}
+
+/* ------------------------------------------------------------------ */
+/* Draw-once effects. Final state is the default; the hidden start     */
+/* state only applies with JS and without reduced motion.              */
+/* ------------------------------------------------------------------ */
+.draw-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-animate]:not(.is-in) .draw-path {
+    stroke-dashoffset: 1;
+  }
+  html.js [data-animate].is-in .draw-path {
+    transition: stroke-dashoffset 600ms var(--ease);
+    transition-delay: var(--delay, 0ms);
+  }
+}
+
+/* Live register: ticks fill in row by row, then the total. */
+@property --pct {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 94;
+}
+
+.register-count {
+  --pct: 94;
+}
+.register-count::after {
+  counter-reset: pct var(--pct);
+  content: counter(pct) "%";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-animate]:not(.is-in) .register-tick,
+  html.js [data-animate]:not(.is-in) .register-total-mark {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  html.js [data-animate]:not(.is-in) .register-count {
+    --pct: 0;
+  }
+  html.js [data-animate].is-in .register-tick,
+  html.js [data-animate].is-in .register-total-mark {
+    transition: opacity 200ms var(--ease), transform 250ms var(--ease);
+    transition-delay: var(--delay, 0ms);
+  }
+  html.js [data-animate].is-in .register-count {
+    animation: register-count 900ms var(--ease) both;
+    animation-delay: var(--delay, 0ms);
+  }
+}
+
+@keyframes register-count {
+  from {
+    --pct: 0;
+  }
+  to {
+    --pct: 94;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Sticky mockup swap (enabled by the enhancer at ≥ 1024px).           */
+/* ------------------------------------------------------------------ */
+.swap-stage {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  html.js [data-swap] .swap-stage {
+    display: block;
+  }
+  html.js [data-swap] .swap-inline {
+    display: none;
+  }
+  .swap-panel {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 250ms var(--ease), transform 250ms var(--ease), visibility 0s linear 250ms;
+    visibility: hidden;
+  }
+  .swap-panel[data-current] {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition: opacity 250ms var(--ease), transform 250ms var(--ease), visibility 0s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Red-pen strike-through (one SVG stroke per wrapped line).           */
+/* ------------------------------------------------------------------ */
+.red-strike {
+  background-repeat: no-repeat;
+  background-position: 0 56%;
+  background-size: 100% 0.42em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.red-strike-1 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7.6C38 5.4 78 8.6 118 6.2s62-.6 80 .9' fill='none' stroke='%23B23A2A' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+.red-strike-2 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 5.8c30 1.9 66 2.6 102 1.3 36-1.3 64-.2 93 1.9' fill='none' stroke='%23B23A2A' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+.red-strike-3 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 6.9c44-2.4 84-1.1 120 .4 30 1.3 56 .3 76-1.6' fill='none' stroke='%23B23A2A' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+.red-strike-4 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.1c26-3.1 60-3.4 98-2.2 38 1.2 70 .4 96-.6' fill='none' stroke='%23B23A2A' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-animate]:not(.is-in) .red-strike {
+    background-size: 0% 0.42em;
+  }
+  html.js [data-animate].is-in .red-strike {
+    transition: background-size 650ms var(--ease);
+    transition-delay: var(--delay, 0ms);
+  }
 }
