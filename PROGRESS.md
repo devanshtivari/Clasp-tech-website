@@ -23,4 +23,4 @@ Commit after each step.
 - [x] 5. Polish: hover, focus, active states; motion; check 360, 768, 1024, 1440
 - [x] 6. QA loop (section 11): lint, tsc, build, screenshots, scripts/qa.mjs, axe, links, pricing maths, Lighthouse
 - [x] README.md
-- [ ] Final report
+- [x] Final report

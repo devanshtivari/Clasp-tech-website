@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 /** The one red-pen circle on the site (around "GST included" on /pricing). Draws once. */
 export function RedPenCircle({ children }: { children: ReactNode }) {
   return (
-    <span data-animate className="relative inline-block whitespace-nowrap">
+    <span data-animate className="relative ml-[0.15em] inline-block whitespace-nowrap">
       {children}
       <svg
         aria-hidden="true"

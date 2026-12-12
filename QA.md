@@ -99,3 +99,22 @@ Each page gets a three-line critique against the brief, then the fixes made.
 | `/product` | 99 | 100 | 100 | 100 | 1.7 s | 90 ms | 0 |
 
 - Images: no file in `public/` over 200 KB (`/og.png` is 54 KB).
+
+### Round 3: independent verification
+
+Three separate review agents checked the build against the brief (copy, design, function/accessibility/tech) without changing anything. What they found and what was done:
+
+- **Design, must-fix:** /trust scrolled sideways from 1024 to 1199px (the role table didn't fit its 4-column slot). The diagram and table now stack until 1280px and sit 7/5 side by side from there; the table also scrolls on its own if it ever has to. No sideways scroll at 320, 360, 768, 1023, 1024, 1100, 1200, 1279, 1280, 1366 or 1440 on any route.
+- **Design:** the trust diagram is redrawn (boxes 168, gaps 88) so its 14px labels stay at least 13px and the connector words clear the boxes. /product no longer zig-zags: the principal's view is now stacked (heading, features, then a wide dashboard). On phones the school-day time sits above each entry, not squeezed into its own column. The hero text clears the phone by 32px from 1024px up. Body copy is held to about 66 characters a line (`measure` is now 33em). Body text is 16px on phones and 17px from 768px, as the brief says. Heading line-heights are within 1.05–1.15. Chips outside mockups are square (999px only inside mockups); the go-live markers are square. Spacing is on the 4px scale outside the hero register mockup. The problem section's bottom padding is 64/96. The red-pen circle no longer touches "pricing.". Plan figures line up across cards at 1024px. The हिंदी toggle label is centred.
+- **Function/accessibility:** day filters dimmed by opacity, which gave 25 serious contrast failures. They now dim by colour (text and chips to ink-2, markers to rule-strong, mockups to greyscale), and `qa.mjs` runs axe after choosing a filter. A bottom scroll padding keeps focused items clear of the action bar. Submit events fire only after a real send or WhatsApp hand-off. Without JavaScript the forms are replaced by a note, so personal data is never sent in a URL, and "Menu" becomes a link to the footer. The page no longer scrolls behind the open menu. An emptied calculator field goes back to the current number. If a popup blocker stops WhatsApp, the hand-off panel links to it. The hero phone gives screen readers its one-line summary and the language buttons only. The Devanagari font (about 250 KB) is no longer preloaded on every page. The 404 heading now breaks the same way with either font (layout shift down from 0.18 to 0.001), and the 404 page has its own description and no canonical.
+- **Copy:** invented refund lines removed (setup fee not refunded, GST in the refund, "confirm in writing"); "signed order form" became "contract"; the Google Analytics line no longer claims it can't identify anyone; the JSON-LD says Web and Android (no iOS); "Homework, with PDFs and photos" became "Homework"; the terms link to the refund policy; the GPS add-on reads "Per bus, through our partner. Ask us."; fallback lines on the forms name only the contact routes that are actually filled in.
+- **Re-checked after the fixes:** eslint, tsc and build clean. `scripts/qa.mjs`: all checks passed, now also covering no-JS forms and menu, the scroll lock, the emptied calculator field, analytics timing and the WhatsApp retry link. Passed again with a test WhatsApp number and with a test endpoint (both temporary builds, config restored). JS budget 145–148 KB per route, own code 10.6–13.8 KB.
+
+| Lighthouse 13, mobile | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| `/` | 99 | 100 | 100 | 100 | 1.5 s | 90 ms | 0 |
+| `/pricing` | 94 | 100 | 100 | 100 | 2.4 s | 70 ms | 0 |
+| `/product` | 99 | 100 | 100 | 100 | 1.7 s | 50 ms | 0 |
+| `/a-school-day` | 100 | 100 | 100 | 100 | 1.2 s | 80 ms | 0 |
+
+Left as is, on purpose: the home page was built inside the "Step 3" hero commit (history isn't rewritten). The liability cap, Kanpur courts and "never sell data" lines in the legal drafts are flagged for the lawyer and owners.

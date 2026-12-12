@@ -27,7 +27,8 @@ function Card({ p }: { p: Plan }) {
             {p.hindi}
           </span>
         </h2>
-        <p className="mt-1 text-16 text-ink-2">{p.line}</p>
+        {/* Two lines reserved from 1024 to 1279px, where one description wraps, so the figures line up across cards. */}
+        <p className="mt-1 text-16 text-ink-2 lg:min-h-[3.2em] xl:min-h-0">{p.line}</p>
         <p className="mt-6 flex items-baseline gap-2">
           <span className="font-head text-60 font-semibold leading-none font-stretch-head">{inr(p.perChild)}</span>
           <span className="text-16 text-ink-2">per child per year</span>
@@ -43,9 +44,10 @@ function Card({ p }: { p: Plan }) {
               <QuoteValue perChild={p.perChild} minimum={p.minimum} field="yearly" />
             </dd>
           </div>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-rule py-2">
+          {/* Always two lines, so the card keeps its height at any student count. */}
+          <div className="grid gap-1 border-b border-rule py-2">
             <dt className="text-ink-2">Two instalments</dt>
-            <dd className={`${fig} ml-auto whitespace-nowrap`}>
+            <dd className={`${fig} text-right whitespace-nowrap`}>
               <QuoteValue perChild={p.perChild} minimum={p.minimum} field="instalments" />
             </dd>
           </div>
@@ -56,7 +58,7 @@ function Card({ p }: { p: Plan }) {
             </dd>
           </div>
         </dl>
-        <p className="py-2 text-14 text-ink-2">
+        <p className="py-2 text-14 text-ink-2 lg:min-h-[calc(3em+16px)] xl:min-h-0">
           includes <QuoteValue perChild={p.perChild} minimum={p.minimum} field="gstPart" /> GST
           <MinimumNote perChild={p.perChild} minimum={p.minimum}>
             {" "}· the minimum applies

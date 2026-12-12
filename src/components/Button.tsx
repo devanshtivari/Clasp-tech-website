@@ -11,7 +11,7 @@ const variantClass: Record<ButtonVariant, string> = {
 };
 
 export function buttonClass(variant: ButtonVariant = "primary", size: "md" | "lg" = "md", extra = "") {
-  const sizeClass = size === "lg" ? "min-h-12 px-6 text-17" : "min-h-12 px-5 text-16";
+  const sizeClass = size === "lg" ? "min-h-12 px-6 text-17" : "min-h-12 px-6 text-16";
   return `inline-flex items-center justify-center gap-2 rounded-sm font-medium leading-tight transition-colors duration-200 active:translate-y-px ${sizeClass} ${variantClass[variant]} ${extra}`;
 }
 

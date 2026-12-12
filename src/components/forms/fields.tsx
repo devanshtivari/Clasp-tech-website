@@ -125,7 +125,7 @@ export function Select({
         required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, error, hint)}
-        className={`${control} select h-12 border-rule-strong pr-10`}
+        className={`${control} select h-12 border-rule-strong pr-12`}
         {...rest}
       >
         {placeholder !== undefined && <option value="">{placeholder}</option>}

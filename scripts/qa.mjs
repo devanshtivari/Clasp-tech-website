@@ -235,6 +235,9 @@ for (const asset of ["/og.png", "/favicon.ico", "/icon.png", "/apple-touch-icon.
       window.__opened.push(String(url));
       return null;
     };
+    // Record analytics events (GA4 itself is not loaded here).
+    window.__events = [];
+    window.gtag = (...args) => window.__events.push(args[1]);
   });
   let posted = null;
   if (process.env.EXPECT_ENDPOINT) {
@@ -260,6 +263,10 @@ for (const asset of ["/og.png", "/favicon.ico", "/icon.png", "/apple-touch-icon.
   await page.waitForTimeout(300);
   const after = await page.locator("main").innerText();
   const opened = await page.evaluate(() => window.__opened);
+  const events = await page.evaluate(() => window.__events);
+  const sentOk = !!(process.env.EXPECT_ENDPOINT || process.env.EXPECT_WHATSAPP);
+  // The conversion event fires only when the booking was actually sent or handed off.
+  if (sentOk !== events.includes("book_visit_submit")) fail("forms", `booking: book_visit_submit ${sentOk ? "missing after sending" : "fired although nothing was sent"}`);
   notes.push(`booking hand-off: opened ${JSON.stringify(opened)}; message: ${after.match(/(One last step[^\n]*|Thank you[^\n]*|[^\n]*connected yet[^\n]*)/)?.[0] ?? "(none)"}`);
   if (process.env.EXPECT_ENDPOINT) {
     if (!posted || posted.name !== "Asha Gupta") fail("forms", `booking: endpoint did not receive the form as JSON (${JSON.stringify(posted)})`);
@@ -269,6 +276,8 @@ for (const asset of ["/og.png", "/favicon.ico", "/icon.png", "/apple-touch-icon.
     if (!opened.length || !opened[0].startsWith("https://wa.me/")) fail("forms", "booking: WhatsApp hand-off did not open wa.me");
     else if (!decodeURIComponent(opened[0]).includes("Asha Gupta")) fail("forms", "booking: WhatsApp message lacks the form values");
     if (!after.includes("One last step: press Send in WhatsApp. We'll call you within one working day.")) fail("forms", "booking: hand-off success text missing");
+    const retry = await page.getByRole("link", { name: "Open WhatsApp" }).getAttribute("href").catch(() => null);
+    if (retry !== opened[0]) fail("forms", "booking: no 'Open WhatsApp' link in case the window was blocked");
   }
 
   await page.goto(BASE + "/refer/", { waitUntil: "networkidle" });
@@ -342,9 +351,14 @@ for (const asset of ["/og.png", "/favicon.ico", "/icon.png", "/apple-touch-icon.
   const firstBox = await page.locator("[data-role]").nth(3).boundingBox();
   await page.getByRole("button", { name: "Principal" }).click();
   await page.waitForTimeout(300);
-  const dim = await page.locator('[data-role="teachers"] .day-text').first().evaluate((el) => getComputedStyle(el).opacity);
-  const lit = await page.locator('[data-role="principal"] .day-text').first().evaluate((el) => getComputedStyle(el).opacity);
-  if (!(Number(dim) < 1 && Number(lit) === 1)) fail("interaction", `day filter did not dim other roles (dim ${dim}, lit ${lit})`);
+  const colourOf = (sel) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).color);
+  const dim = await colourOf('[data-role="teachers"] h2');
+  const lit = await colourOf('[data-role="principal"] h2');
+  if (dim === lit) fail("interaction", `day filter did not dim other roles (dim ${dim}, lit ${lit})`);
+  // Dimmed entries must still pass contrast.
+  await page.addScriptTag({ content: axeSource });
+  const dimAxe = await page.evaluate(async () => (await axe.run(document, { runOnly: { type: "rule", values: ["color-contrast"] } })).violations.map((v) => `${v.impact} ${v.nodes.length} nodes`));
+  if (dimAxe.length) fail("interaction", `day filter dims below contrast: ${dimAxe.join(", ")}`);
   const afterBox = await page.locator("[data-role]").nth(3).boundingBox();
   if (Math.abs(firstBox.y - afterBox.y) > 0.5) fail("interaction", "day filter moved the entries");
 
@@ -359,6 +373,38 @@ for (const asset of ["/og.png", "/favicon.ico", "/icon.png", "/apple-touch-icon.
   await summary.focus();
   await page.keyboard.press("Enter");
   if (!(await page.locator("details").first().evaluate((d) => d.open))) fail("interaction", "FAQ item did not open by keyboard");
+
+  // Calculator: an emptied field goes back to the current number, not the 50 minimum.
+  const calc = page.locator('input[type="number"]').first();
+  await calc.fill("");
+  await calc.blur();
+  if ((await calc.inputValue()) !== "800") fail("interaction", `emptied calculator field became ${await calc.inputValue()}, not 800`);
+
+  // The page behind the open menu sheet does not scroll.
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.waitForTimeout(200);
+  const before = await page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(300);
+  if ((await page.evaluate(() => window.scrollY)) !== before) fail("interaction", "page scrolls behind the open menu sheet");
+  await ctx.close();
+}
+
+// Without JavaScript: forms are replaced by a note (no GET with personal data
+// in the URL), and "Menu" is a link to the footer.
+{
+  const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  for (const r of ["/book-a-visit/", "/refer/"]) {
+    await page.goto(BASE + r, { waitUntil: "load" });
+    if (await page.locator("form").first().isVisible()) fail("no-js", `${r}: form shows without JavaScript`);
+    // Playwright's no-JS mode does not render <noscript> (real browsers do), so read it.
+    const notes = await page.evaluate(() => [...document.querySelectorAll("noscript")].map((n) => n.innerHTML));
+    if (!notes.some((t) => t.includes("This form needs JavaScript to send."))) fail("no-js", `${r}: no note in place of the form`);
+    if (!notes.some((t) => t.includes('href="#site-footer"'))) fail("no-js", `${r}: no Menu link to the footer`);
+  }
+  if (await page.getByRole("button", { name: "Menu" }).isVisible()) fail("no-js", "Menu button shows without JavaScript");
   await ctx.close();
 }
 

@@ -67,7 +67,7 @@ export const features = [
   { id: "notice-channels", label: "App notification and WhatsApp", module: "communication", plans: ALL, status: "live" },
   { id: "read-status", label: "See who has read it", module: "communication", plans: ALL, status: "live" },
   { id: "class-groups", label: "Class WhatsApp group links in one place", module: "communication", plans: ALL, status: "live" },
-  { id: "homework", label: "Homework, with PDFs and photos", module: "communication", plans: ALL, status: "live" },
+  { id: "homework", label: "Homework", module: "communication", plans: ALL, status: "live" },
   { id: "bilingual", label: "Hindi and English", module: "communication", plans: ALL, status: "live" },
   { id: "complaints-desk", label: "Parent complaints desk", short: "parent complaints desk", module: "communication", plans: PRAGATI_UP, status: "coming" },
 

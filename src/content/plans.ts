@@ -121,5 +121,5 @@ export const addOns: AddOn[] = [
   { id: "whatsapp", name: "Extra WhatsApp messages", text: "₹1,999 for 6,000 more." },
   { id: "brand-pack", name: "Brand Pack (Pragati)", text: "₹29,999 a year. Your school's own app on the Play Store, plus social media posts.", featureId: "branded-app" },
   { id: "onsite-day", name: "Extra on-site day", text: "₹7,999. Training or go-live help." },
-  { id: "gps", name: "GPS bus tracking", text: "per bus, through our partner. Ask us.", featureId: "gps-tracking" },
+  { id: "gps", name: "GPS bus tracking", text: "Per bus, through our partner. Ask us.", featureId: "gps-tracking" },
 ];

@@ -41,7 +41,7 @@ export function LegalPage({ title, intro, sections }: { title: string; intro: st
 
 export function Bullets({ items }: { items: string[] }) {
   return (
-    <ul className="grid list-disc gap-2 pl-5 marker:text-ink-2">
+    <ul className="grid list-disc gap-2 pl-6 marker:text-ink-2">
       {items.map((i) => (
         <li key={i}>{i}</li>
       ))}

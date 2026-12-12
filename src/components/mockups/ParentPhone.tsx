@@ -68,7 +68,7 @@ export function ParentPhone({ className = "" }: { className?: string }) {
       lang={l}
       aria-pressed={lang === l}
       onClick={() => setLang(l)}
-      className={`min-h-11 flex-1 rounded-sm px-2 text-14 font-medium transition-colors ${l === "hi" ? "font-deva" : ""} ${lang === l ? "bg-ink text-paper" : "text-ink hover:bg-paper-2"}`}
+      className={`inline-flex min-h-11 flex-1 items-center justify-center rounded-sm px-2 text-14 leading-none font-medium transition-colors ${l === "hi" ? "font-deva" : ""} ${lang === l ? "bg-ink text-paper" : "text-ink hover:bg-paper-2"}`}
     >
       {label}
     </button>
@@ -79,13 +79,16 @@ export function ParentPhone({ className = "" }: { className?: string }) {
       summary="a parent's view for Aarav Mishra, Class 7-B: present today, fee of ₹4,500 due by 10 January, maths marks up from 78 to 86, PTM on Saturday at 10 am."
       className={className}
     >
-      <PhoneBar title={BRAND} sub="Parent" />
+      {/* Screen readers get the one-line summary and the language buttons, not every line. */}
+      <div aria-hidden="true">
+        <PhoneBar title={BRAND} sub="Parent" />
+      </div>
       <div role="group" aria-label="Language" className="mx-3 mt-3 flex gap-1 rounded-sm border border-rule-strong p-1">
         {btn("hi", "हिंदी")}
         {btn("en", "English")}
       </div>
       {/* Both languages share one grid cell, so switching never changes the height. */}
-      <div className="grid">
+      <div aria-hidden="true" className="grid">
         <Screen lang="hi" hidden={lang !== "hi"} />
         <Screen lang="en" hidden={lang !== "en"} />
       </div>

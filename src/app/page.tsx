@@ -23,7 +23,7 @@ const softwareApp = {
   name: site.brand.name,
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "School management software",
-  operatingSystem: "Web, Android, iOS",
+  operatingSystem: "Web, Android",
   url: site.url,
   description: "School management software for Kanpur and Lucknow schools: fees, attendance, report cards and notices.",
   inLanguage: ["en", "hi"],

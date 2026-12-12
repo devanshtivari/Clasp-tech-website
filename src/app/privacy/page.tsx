@@ -84,7 +84,7 @@ const sections: LegalSection[] = [
     title: "This website",
     body: [
       <p key="1">{b("When you book a visit or refer a school, we keep what you type in the form: names, school, phone number and any note. We use it only to contact you about {BRAND}.")}</p>,
-      <p key="2">If analytics are switched on, we use Google Analytics to count visits and button presses. It does not tell us who you are.</p>,
+      <p key="2">If analytics are switched on, we use Google Analytics to count visits and button presses.</p>,
     ],
   },
   {

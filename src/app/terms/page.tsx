@@ -1,5 +1,6 @@
 // DRAFT: have a lawyer review before launch.
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 import { site } from "@/config/site";
 import { FREE_SETUP_MIN_STUDENTS, SETUP_FEE } from "@/content/plans";
@@ -62,7 +63,13 @@ const sections: LegalSection[] = [
   {
     id: "refunds",
     title: "Refunds",
-    body: [<p key="1">You have a 60-day refund guarantee. The refund policy explains how it works.</p>],
+    body: [<p key="1">
+        You have a 60-day refund guarantee. The{" "}
+        <Link href="/refund-policy/" prefetch={false} className="underline decoration-rule-strong underline-offset-4 hover:decoration-ink">
+          refund policy
+        </Link>{" "}
+        explains how it works.
+      </p>],
   },
   {
     id: "fee-money",
@@ -122,5 +129,5 @@ const sections: LegalSection[] = [
 ];
 
 export default function TermsPage() {
-  return <LegalPage title="Terms of service" intro={b("These are the terms for schools that use {BRAND}, written to be read. Your signed order form sets out your plan and price.")} sections={sections} />;
+  return <LegalPage title="Terms of service" intro={b("These are the terms for schools that use {BRAND}, written to be read. Your contract sets out your plan and price.")} sections={sections} />;
 }

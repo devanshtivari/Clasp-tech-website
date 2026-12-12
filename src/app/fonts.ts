@@ -27,12 +27,13 @@ export const fontMono = Martian_Mono({
   adjustFontFallback: false,
 });
 
-// The hero phone opens in Hindi, so this one is preloaded.
+// Not preloaded: the Devanagari file is about 250 KB and most pages use it for a
+// few words. The browser fetches it as soon as Hindi text or ₹ needs it.
 export const fontHindi = Anek_Devanagari({
   subsets: ["devanagari", "latin", "latin-ext"],
   variable: "--font-hindi",
   display: "swap",
-  preload: true,
+  preload: false,
   adjustFontFallback: false,
 });
 

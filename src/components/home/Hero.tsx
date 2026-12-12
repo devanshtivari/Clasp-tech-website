@@ -8,7 +8,7 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="overflow-hidden pt-12 pb-16 lg:pt-16 lg:pb-24">
       <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-7 lg:pr-16">
+        <div className="lg:col-span-7 lg:pr-24">
           <HeroCopy />
         </div>
         <div className="relative lg:col-span-5">

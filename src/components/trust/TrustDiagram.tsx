@@ -8,7 +8,7 @@ const summary =
 
 const box = { fill: "var(--card)", stroke: "var(--rule-strong)", strokeWidth: 1 } as const;
 const title = "font-head text-17 font-semibold font-stretch-head";
-const sub = "font-text text-13";
+const sub = "font-text text-14";
 
 type Node = { t: string; s: string[] };
 const nodes: Node[] = [
@@ -33,7 +33,7 @@ function NodeText({ n, x, y }: { n: Node; x: number; y: number }) {
         {n.t}
       </text>
       {n.s.map((line, i) => (
-        <text key={line} x={x} y={y + 24 + i * 18} className={sub} fill="var(--ink-2)">
+        <text key={line} x={x} y={y + 25 + i * 19} className={sub} fill="var(--ink-2)">
           {line}
         </text>
       ))}
@@ -42,9 +42,11 @@ function NodeText({ n, x, y }: { n: Node; x: number; y: number }) {
 }
 
 export function TrustDiagram({ className = "" }: { className?: string }) {
-  const W = 180;
-  const H = 124;
-  const xs = [0, 250, 500];
+  // 3 boxes of 168 + 2 gaps of 88 = 680, so 14px labels stay 13px or more
+  // at the narrowest column the diagram gets (7 of 12 at 1280px).
+  const W = 168;
+  const H = 128;
+  const xs = [0, 256, 512];
   return (
     <div className={className}>
       {/* Horizontal, 1024px and up */}
@@ -74,8 +76,8 @@ export function TrustDiagram({ className = "" }: { className?: string }) {
             </g>
           );
         })}
-        <path d={`M${xs[1] + 0.5} 150 v12 H${xs[2] + W + 0.5} v-12`} fill="none" stroke="var(--ink)" strokeWidth={1} />
-        <text x={(xs[1] + xs[2] + W) / 2} y={196} textAnchor="middle" className={title} fill="var(--ink)">
+        <path d={`M${xs[1] + 0.5} 154 v12 H${xs[2] + W + 0.5} v-12`} fill="none" stroke="var(--ink)" strokeWidth={1} />
+        <text x={(xs[1] + xs[2] + W) / 2} y={200} textAnchor="middle" className={title} fill="var(--ink)">
           Stored in India
         </text>
       </svg>
@@ -87,12 +89,12 @@ export function TrustDiagram({ className = "" }: { className?: string }) {
         </defs>
         {nodes.map((n, i) => (
           <g key={n.t}>
-            <rect x={0.5} y={i * 204 + 0.5} width={339} height={108} rx={4} {...box} />
+            <rect x={0.5} y={i * 204 + 0.5} width={339} height={112} rx={4} {...box} />
             <NodeText n={n} x={16} y={i * 204 + 32} />
           </g>
         ))}
         {links.map((l, i) => {
-          const y1 = i * 204 + 116;
+          const y1 = i * 204 + 120;
           const y2 = (i + 1) * 204 - 8;
           return (
             <g key={l.join(" ")}>

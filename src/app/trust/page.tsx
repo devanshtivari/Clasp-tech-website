@@ -79,9 +79,9 @@ export default function TrustPage() {
       </section>
 
       <section aria-label="How your data moves and who can see it" className="border-y border-rule bg-paper-2 py-16 lg:py-24">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <TrustDiagram className="lg:col-span-7 lg:self-center" />
-          <RoleAccessTable id="who-sees-what" className="lg:col-span-4 lg:col-start-9" />
+        <Container className="grid gap-12 xl:grid-cols-12 xl:gap-8">
+          <TrustDiagram className="max-w-3xl xl:col-span-7 xl:self-center" />
+          <RoleAccessTable id="who-sees-what" className="max-w-2xl xl:col-span-5" />
         </Container>
       </section>
 

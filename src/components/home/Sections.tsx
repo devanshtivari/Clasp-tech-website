@@ -33,7 +33,7 @@ export function Problems() {
         <Heading id="problems-title">Does this happen in your school?</Heading>
       </Container>
       {/* The ruled register page: every line of text sits on a rule (32px grid). */}
-      <div className="relative mt-8 border-t border-rule py-8 lg:py-16">
+      <div className="relative mt-8 border-t border-rule pt-8 pb-16 lg:pt-16 lg:pb-24">
         <RuledBackground id="problems-rule" />
         <Container className="relative">
           <ul data-animate className="grid gap-8">
@@ -75,7 +75,7 @@ export function FirstMonth() {
               <div className="max-w-xl">
                 <SectionNumber n={c.n} />
                 <h3 className="mt-3 font-head text-32 font-semibold font-stretch-head">{c.title}</h3>
-                <p className="mt-4 text-17 text-ink-2">{c.body}</p>
+                <p className="measure mt-4 text-17 text-ink-2">{c.body}</p>
               </div>
             ),
             mockup: c.mockup,
@@ -118,7 +118,7 @@ export function DayRegister() {
                   <td className="text-16 font-semibold md:w-28 md:py-6 md:pr-4 md:align-top">{m.role}</td>
                   <td className="col-span-2 mt-2 text-16 md:mt-0 md:py-6 md:pr-4 md:align-top">{m.text}</td>
                   <td className="col-span-2 mt-3 md:mt-0 md:py-6 md:text-right md:align-top">
-                    <Chip tone={m.chipTone}>{m.chip}</Chip>
+                    <Chip square tone={m.chipTone}>{m.chip}</Chip>
                   </td>
                 </tr>
               ))}
@@ -143,12 +143,12 @@ export function GoLive() {
     <Section id="go-live" labelledBy="go-live-title" rule>
       <Container>
         <Heading id="go-live-title">How we get you live</Heading>
-        <ol className="relative mt-12 grid gap-10 border-l border-ink pl-8 lg:grid-cols-4 lg:gap-8 lg:border-l-0 lg:border-t lg:pl-0 lg:pt-8">
+        <ol className="relative mt-12 grid gap-12 border-l border-ink pl-8 lg:grid-cols-4 lg:gap-8 lg:border-l-0 lg:border-t lg:pl-0 lg:pt-8">
           {liveSteps.map((s, i) => (
             <li key={s.title} className="relative">
               <span
                 aria-hidden="true"
-                className="absolute -left-[37px] top-1 size-2 rounded-chip bg-ink lg:-top-[37px] lg:left-0"
+                className="absolute -left-[37px] top-1 size-2 bg-ink lg:-top-[37px] lg:left-0"
               />
               <SectionNumber n={i + 1} />
               <h3 className="mt-2 font-head text-24 font-semibold font-stretch-head">{s.title}</h3>

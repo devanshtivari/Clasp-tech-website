@@ -93,10 +93,16 @@ export function Header() {
               Book a visit
             </Link>
           </div>
+          {/* Without JavaScript the sheet cannot open, so "Menu" jumps to the footer links. */}
+          <noscript>
+            <a href="#site-footer" className="-mr-2 inline-flex min-h-12 items-center gap-2 rounded-sm px-2 text-16 font-medium lg:hidden">
+              Menu
+            </a>
+          </noscript>
           <button
             ref={menuButtonRef}
             type="button"
-            className="-mr-2 inline-flex min-h-12 items-center gap-2 rounded-sm px-2 text-16 font-medium lg:hidden"
+            className="needs-js -mr-2 inline-flex min-h-12 items-center gap-2 rounded-sm px-2 text-16 font-medium lg:hidden"
             aria-haspopup="dialog"
             aria-expanded={open}
             aria-controls="site-menu"

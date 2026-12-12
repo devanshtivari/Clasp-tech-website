@@ -55,8 +55,9 @@ export function CalculatorInputs() {
   const [draft, setDraft] = useState(String(config.defaultStudents));
   const id = useId();
 
+  // Typed values clamp to 50–5,000; an empty or non-numeric field goes back to the current number.
   const commit = (value: number) => {
-    const n = clamp(value, config.typedMin, config.typedMax, config.defaultStudents);
+    const n = clamp(value, config.typedMin, config.typedMax, students);
     setStudents(n);
     setDraft(String(n));
   };
@@ -87,9 +88,9 @@ export function CalculatorInputs() {
               const n = Number(e.target.value);
               if (e.target.value !== "" && Number.isFinite(n) && n >= config.typedMin && n <= config.typedMax) setStudents(Math.round(n));
             }}
-            onBlur={() => commit(Number(draft))}
+            onBlur={() => commit(draft.trim() === "" ? NaN : Number(draft))}
             onKeyDown={(e) => {
-              if (e.key === "Enter") commit(Number(draft));
+              if (e.key === "Enter") commit(draft.trim() === "" ? NaN : Number(draft));
             }}
             className="h-12 w-24 min-w-0 rounded-sm border border-rule-strong bg-card px-2 text-center font-num text-20 tabular text-ink xs:w-32"
           />

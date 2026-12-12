@@ -30,7 +30,7 @@ function CellValue({ v }: { v: Cell }) {
 /** Who can see what, by role. */
 export function RoleAccessTable({ id, className = "" }: { id?: string; className?: string }) {
   return (
-    <div className={className}>
+    <div className={`overflow-x-auto ${className}`}>
       <table id={id} className="w-full border-collapse text-left text-14">
         <caption className="mb-3 text-left font-head text-20 font-semibold font-stretch-head">Who sees what</caption>
         <thead>

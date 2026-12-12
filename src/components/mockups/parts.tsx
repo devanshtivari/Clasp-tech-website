@@ -10,10 +10,11 @@ export function Tick({ className = "size-4", tone = "ok", style }: { className?:
   );
 }
 
-export function Chip({ children, tone = "ink", className = "" }: { children: ReactNode; tone?: "ok" | "warn" | "ink"; className?: string }) {
+/** A status chip. Pill-shaped inside mockups only; `square` for chips on the page itself. */
+export function Chip({ children, tone = "ink", square = false, className = "" }: { children: ReactNode; tone?: "ok" | "warn" | "ink"; square?: boolean; className?: string }) {
   const toneCls = tone === "ok" ? "border-ok text-ok" : tone === "warn" ? "border-warn text-warn" : "border-rule-strong text-ink-2";
   return (
-    <span className={`inline-flex items-center whitespace-nowrap rounded-chip border bg-card px-2 py-1 text-13 leading-none ${toneCls} ${className}`}>
+    <span className={`inline-flex items-center whitespace-nowrap border bg-card px-2 py-1 text-13 leading-none ${square ? "rounded-sm" : "rounded-chip"} ${toneCls} ${className}`}>
       {children}
     </span>
   );

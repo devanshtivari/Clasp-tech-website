@@ -33,20 +33,22 @@ export default function SchoolDayPage() {
           <DayFilter>
             <ol className="border-t border-ink">
               {schoolDay.map((m) => (
-                <li key={m.id} data-role={m.filter} className="grid grid-cols-[4.5rem_auto_1fr] md:grid-cols-[7rem_auto_1fr] lg:grid-cols-[9rem_auto_1fr]">
-                  <div className="day-text pt-8 lg:pt-12">
-                    <time className="font-num tabular text-14 text-ink md:text-16">{m.time}</time>
+                <li key={m.id} data-role={m.filter} className="grid grid-cols-[auto_1fr] md:grid-cols-[7rem_auto_1fr] lg:grid-cols-[9rem_auto_1fr]">
+                  {/* Phones: the time sits above the heading; from 768px it has its own column. */}
+                  <div className="day-text hidden pt-8 md:block lg:pt-12">
+                    <time className="font-num tabular text-16 text-ink">{m.time}</time>
                   </div>
-                  <div aria-hidden="true" className="day-text relative w-px bg-rule">
-                    <span className="absolute top-10 left-1/2 size-2 -translate-x-1/2 bg-ink lg:top-14" />
+                  <div aria-hidden="true" className="relative w-px bg-rule">
+                    <span data-marker className="absolute top-10 left-1/2 size-2 -translate-x-1/2 bg-ink lg:top-14" />
                   </div>
-                  <div className="grid gap-6 pt-8 pb-10 pl-5 md:pl-8 lg:grid-cols-12 lg:gap-8 lg:pt-12 lg:pb-12">
+                  <div className="grid gap-6 pt-8 pb-12 pl-6 md:pl-8 lg:grid-cols-12 lg:gap-8 lg:pt-12 lg:pb-12">
                     <div className="day-text lg:col-span-7">
-                      <h2 className="font-head text-24 font-semibold font-stretch-head">{m.role}</h2>
+                      <time className="block font-num tabular text-14 text-ink md:hidden">{m.time}</time>
+                      <h2 className="font-head text-24 font-semibold font-stretch-head max-md:mt-1">{m.role}</h2>
                       <p className="mt-2 text-17 text-ink">{m.text}</p>
                       {!m.mockup && (
                         <p className="mt-4">
-                          <Chip tone={m.chipTone}>{m.chip}</Chip>
+                          <Chip square tone={m.chipTone}>{m.chip}</Chip>
                         </p>
                       )}
                     </div>

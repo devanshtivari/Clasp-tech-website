@@ -63,7 +63,7 @@
   --text-20: 20px;
   --text-20--line-height: 1.45;
   --text-24: 24px;
-  --text-24--line-height: 1.25;
+  --text-24--line-height: 1.15;
   --text-32: 32px;
   --text-32--line-height: 1.12;
   --text-32--letter-spacing: -0.01em;
@@ -74,7 +74,7 @@
   --text-60--line-height: 1.05;
   --text-60--letter-spacing: -0.01em;
   --text-76: 76px;
-  --text-76--line-height: 1.02;
+  --text-76--line-height: 1.05;
   --text-76--letter-spacing: -0.01em;
   --text-hero: clamp(40px, 6vw, 76px);
   --text-hero--line-height: 1.05;
@@ -113,6 +113,14 @@
     color: var(--ink);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--header-h) + 16px);
+  }
+
+  /* Below 1024px the action bar covers the bottom 56px (plus safe area):
+     keep focused and scrolled-to items clear of it. */
+  @media (width < 1024px) {
+    html {
+      scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    }
   }
 
   body {
@@ -175,8 +183,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* About 66 characters of body text per line (ch is the width of "0",
+   wider than an average letter, so 66ch would give about 80). */
 @utility measure {
-  max-width: 66ch;
+  max-width: 33em;
 }
 
 @utility no-scrollbar {
@@ -214,6 +224,18 @@
 /* Hide controls that only work with JavaScript until the inline head script has run. */
 html:not(.js) .needs-js {
   display: none !important;
+}
+
+/* Body text is 16px on phones, 17px from 768px (brief: 17 desktop / 16 mobile). */
+@media (width < 768px) {
+  :root {
+    --text-17: 16px;
+  }
+}
+
+/* The page behind the open menu sheet does not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 /* ------------------------------------------------------------------ */
@@ -518,22 +540,35 @@ input[type="number"] {
   background-size: 16px;
 }
 
-/* A school day: filter chips dim the other roles' entries (no reflow). */
-.day-timeline [data-role] .day-text,
-.day-timeline [data-role] .day-visual {
-  transition: opacity 200ms var(--ease);
+/* A school day: filter chips dim the other roles' entries (no reflow).
+   Dimming is by colour, not opacity, so every line keeps AA contrast:
+   text and chips turn --ink-2 (5.9:1 or better), markers turn --rule-strong,
+   and the small mockups lose their colour. */
+.day-timeline .day-text,
+.day-timeline .day-text *,
+.day-timeline [data-marker],
+.day-timeline .day-visual {
+  transition:
+    color 200ms var(--ease),
+    border-color 200ms var(--ease),
+    background-color 200ms var(--ease),
+    filter 200ms var(--ease);
 }
-.day-timeline[data-filter="principal"] [data-role]:not([data-role="principal"]),
-.day-timeline[data-filter="office"] [data-role]:not([data-role="office"]),
-.day-timeline[data-filter="teachers"] [data-role]:not([data-role="teachers"]),
-.day-timeline[data-filter="parents"] [data-role]:not([data-role="parents"]) {
-  /* Text stays ink at 0.72, which keeps 5.7:1 on --paper. */
-  --dim-text: 0.72;
-  --dim-visual: 0.35;
-}
-.day-timeline [data-role] .day-text {
-  opacity: var(--dim-text, 1);
-}
-.day-timeline [data-role] .day-visual {
-  opacity: var(--dim-visual, 1);
+:is(
+    .day-timeline[data-filter="principal"] [data-role]:not([data-role="principal"]),
+    .day-timeline[data-filter="office"] [data-role]:not([data-role="office"]),
+    .day-timeline[data-filter="teachers"] [data-role]:not([data-role="teachers"]),
+    .day-timeline[data-filter="parents"] [data-role]:not([data-role="parents"])
+  ) {
+  & .day-text,
+  & .day-text * {
+    color: var(--ink-2);
+    border-color: var(--rule-strong);
+  }
+  & [data-marker] {
+    background-color: var(--rule-strong);
+  }
+  & .day-visual {
+    filter: grayscale(1);
+  }
 }
