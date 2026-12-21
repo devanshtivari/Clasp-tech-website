@@ -10,18 +10,18 @@ export const site = {
   // If the owners choose another name (e.g. "Clasp"), only this value changes.
   url: "https://example.com",
   contact: {
-    phoneDisplay: "+91 [phone number]", phoneHref: "tel:+91XXXXXXXXXX",
-    whatsappNumber: "91XXXXXXXXXX", // digits only, for wa.me links
-    email: "[hello@yourdomain.com]",
-    address: "[Office address], Kanpur, Uttar Pradesh",
+    phoneDisplay: "+91 7986134624", phoneHref: "tel:+917986134624",
+    whatsappNumber: "917986134624", // digits only, for wa.me links
+    email: "devanshtiwari80771@gmail.com",
+    address: "Kanpur, Uttar Pradesh",
     hours: "Mon–Sat, 9 am to 6 pm",
     enquiryReply: "We reply to new enquiries within one working day.",
-    supportReply: "Schools using {BRAND} get a reply within 4 working hours, and within 2 hours from the 1st to the 10th of each month, when fees fall due.",
+    supportReply: "Schools using Sclaps get a reply within 4 working hours, and within 2 hours from the 1st to the 10th of each month, when fees fall due.",
   },
   founders: [
     { name: "Devansh", role: "Co-founder, product and technology",
       line: "Six years building payment and finance software. He builds and runs {BRAND}.", photo: "/founders/devansh.jpg" },
-    { name: "[Brother's name]", role: "Co-founder, schools and partnerships",
+    { name: "Abhilash", role: "Co-founder, schools and partnerships",
       line: "MBA from IIM Jammu, now a PhD scholar at IIM Lucknow, close to Kanpur. He visits your school and stays your contact.", photo: "/founders/brother.jpg" },
   ],
   proof: {
