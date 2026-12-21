@@ -6,7 +6,7 @@
  * "[" or "XXXX" are not rendered (see src/lib/contact.ts).
  */
 export const site = {
-  brand: { name: "Takhti", tagline: "School software, set up in person." },
+  brand: { name: "Sclasp", tagline: "School software, set up in person." },
   // If the owners choose another name (e.g. "Clasp"), only this value changes.
   url: "https://example.com",
   contact: {

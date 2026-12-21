@@ -1,6 +1,6 @@
 import { BRAND, showMark } from "@/lib/brand";
 
-/** Takhti mark: a writing slate with a handle notch, crossed by one marigold rule. */
+/** The takhti mark (drawn only when the brand is "Takhti"): a writing slate with a handle notch, crossed by one marigold rule. */
 export function LogoMark({ className = "", onDark = false }: { className?: string; onDark?: boolean }) {
   return (
     <svg viewBox="0 0 24 32" aria-hidden="true" focusable="false" className={className}>

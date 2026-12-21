@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 /** favicon.ico: one 32×32 PNG wrapped in an ICO container (supported by every current browser). */
 export async function GET() {
-  const png = new Uint8Array(await iconImage(32).arrayBuffer());
+  const png = new Uint8Array(await (await iconImage(32)).arrayBuffer());
   const header = new Uint8Array(22);
   const view = new DataView(header.buffer);
   view.setUint16(0, 0, true); // reserved

@@ -1,6 +1,6 @@
 # School software website
 
-Marketing site for {BRAND} (currently "Takhti"): school management software for Kanpur and Lucknow schools.
+Marketing site for {BRAND} (currently "Sclasp"): school management software for Kanpur and Lucknow schools.
 Next.js (App Router, TypeScript), Tailwind CSS v4, static export. No server needed: the build is a folder of HTML, CSS, JS and images.
 
 ## Run it
@@ -28,7 +28,7 @@ Other copy lives in `src/content/` (`faq.ts`, `school-day.ts`, `modules.ts`, `na
 
 **Placeholders.** Values in square brackets (for example `[phone number]`) show on the page as typed so they are easy to spot. A call, WhatsApp or email link whose value still contains `[` or `XXXX` is not rendered: WhatsApp buttons fall back to the booking page, and the footer and booking page show the placeholder text. Once you set real values, the links appear everywhere (header menu, hero, action bar, footer, booking page, CTA bands).
 
-**Renaming the brand.** Change `brand.name` in `site.ts`. Every `{BRAND}` in the copy follows. If the name is not "Takhti", the slate mark is dropped and the wordmark is used alone (also in the icons and the Open Graph image). Replace `public/logo.svg` with the new wordmark.
+**Renaming the brand.** Change `brand.name` in `site.ts`. Every `{BRAND}` in the copy follows. If the name is not "Takhti", the slate mark is dropped and the wordmark is used alone (also in the icons and the Open Graph image). Replace `public/logo.svg` with the new wordmark. The brand was renamed from "Takhti" to "Sclasp", so the site now shows the wordmark alone and the icons show "S".
 
 **Forms.** With `forms.endpoint` empty, "Request a visit" and "Send referral" open WhatsApp with the form filled in as a message (needs `contact.whatsappNumber`). With an endpoint set (for example a Formspree, Basin or your own URL), the forms POST JSON there and show the thank-you message.
 

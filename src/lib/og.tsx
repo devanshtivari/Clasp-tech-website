@@ -1,6 +1,6 @@
 import { tokens } from "@/lib/tokens";
 
-/** The Takhti mark for generated images (Satori cannot read CSS variables). */
+/** The takhti slate mark for generated images (used only when the brand is "Takhti") (Satori cannot read CSS variables). */
 export function OgMark({ width, onDark = false }: { width: number; onDark?: boolean }) {
   const height = Math.round((width * 32) / 24);
   return (

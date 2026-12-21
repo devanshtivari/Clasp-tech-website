@@ -13,4 +13,4 @@ export function isPlaceholder(value: string): boolean {
 }
 
 /** The takhti mark is drawn only for the default brand name. */
-export const showMark = BRAND === "Takhti";
+export const showMark = (BRAND as string) === "Takhti";
