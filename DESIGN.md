@@ -24,13 +24,15 @@ appear nowhere else.
 | `--ink-2` | `#4A5563` | `ink-2` | secondary text |
 | `--rule` | `#D9D4C7` | `rule` | decorative hairlines, table rules |
 | `--rule-strong` | `#857E70` | `rule-strong` | input and checkbox borders, anything interactive |
-| `--green` | `#1E4D3A` | `green` | primary buttons, brand surfaces |
-| `--green-deep` | `#133426` | `green-deep` | button hover, footer and CTA bands |
-| `--paper-muted` | `#B8C6BC` | `paper-muted` | secondary text on green-deep |
+| `--green` | `#123A63` | `green` | primary buttons, brand surfaces |
+| `--green-deep` | `#0B1F3B` | `green-deep` | button hover, footer and CTA bands |
+| `--paper-muted` | `#C9D6E5` | `paper-muted` | secondary text on green-deep |
 | `--marigold` | `#E9A23B` | `marigold` | the one accent (underline, recommended-plan rule, hero total square, focus ring on green). Never text on light backgrounds. |
 | `--red-pen` | `#B23A2A` | `red-pen` | red-pen marks only (strike-throughs, one circle) |
 | `--ok` | `#256B42` | `ok` | "Present", "Paid" in mockups |
 | `--warn` | `#8A5A10` | `warn` | "Due soon" in mockups |
+
+Brand colour is navy blue (the "Ledger Navy" palette: #0B1F3B, #123A63, #C9D6E5), chosen for trust. The token names `green`, `green-deep` and `on-green` are kept from the first palette so no component changed; they hold the navy values.
 
 Contrast (WCAG AA, measured): ink on paper 14.3:1, ink-2 on paper 6.9:1,
 ink-2 on paper-2 6.3:1, paper on green 8.8:1, paper on green-deep 12.4:1,
