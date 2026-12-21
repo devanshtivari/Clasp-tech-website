@@ -8,7 +8,7 @@
 export const site = {
   brand: { name: "Sclasp", tagline: "School software, set up in person." },
   // If the owners choose another name (e.g. "Clasp"), only this value changes.
-  url: "https://example.com",
+  url: "https://clasp-tech-website.vercel.app/",
   contact: {
     phoneDisplay: "+91 7986134624", phoneHref: "tel:+917986134624",
     whatsappNumber: "917986134624", // digits only, for wa.me links
